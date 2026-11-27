@@ -163,6 +163,14 @@ run measured 6.3 FPS across seven intervals in the same draw-count range.
 Scene content differed between runs. Character hair and some surfaces can
 still render incorrectly in Series S mode.
 
+To test synchronous texture uploads, set `VICTORY_TEXTURE_NO_WAIT=0`
+before launch. On the same card, an exploratory run recorded a 12.8 FPS
+median across nine intervals in the same draw-count range, with a low of
+3.6 FPS. The asynchronous run recorded an 11.6 FPS median across eleven
+intervals, with a low of 6.9 FPS. These runs did not replay the same scene.
+The launcher defaults to asynchronous uploads while the visual benefit
+of the synchronous setting is still unverified on this card.
+
 The settings this page was measured with (a batch file; set your own paths):
 
 ```bat
