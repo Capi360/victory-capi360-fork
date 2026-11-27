@@ -150,6 +150,19 @@ cargo build --release -p victory
 target\release\victory.exe shaders          # translates every shader ahead; minutes
 ```
 
+### NVIDIA 8 GB profile
+
+Run `Play-VIctory.cmd nvidia-8gb` with `VICTORY_GAME_DIR` set. This profile
+uses Series S, disables ray tracing and defaults to a 1024 MiB card-buffer
+budget. Set `VICTORY_FIDELITYFX_DIR` to the folder containing AMD's signed
+DirectX 12 upscaler DLL to use the PC upscaler.
+
+On one RTX 3060 Ti 8 GB with FidelityFX active, the median was 11.35 FPS
+across eight intervals with 4,500 to 6,999 draws per frame. The preceding
+run measured 6.3 FPS across seven intervals in the same draw-count range.
+Scene content differed between runs. Character hair and some surfaces can
+still render incorrectly in Series S mode.
+
 The settings this page was measured with (a batch file; set your own paths):
 
 ```bat

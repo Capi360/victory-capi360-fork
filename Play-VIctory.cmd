@@ -1,7 +1,7 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-if not "%~1"=="" if /i not "%~1"=="pareto-residency" (
-  echo Usage: Play-VIctory.cmd pareto-residency 1>&2
+if not "%~1"=="" if /i not "%~1"=="pareto-residency" if /i not "%~1"=="nvidia-8gb" (
+  echo Usage: Play-VIctory.cmd [pareto-residency^|nvidia-8gb] 1>&2
   exit /b 2
 )
 if not defined VICTORY_GAME_DIR (
@@ -17,6 +17,14 @@ if not exist "%runner%" set "runner=%~dp0target\release\victory.exe"
 if not exist "%runner%" (
   echo Extract the Windows release or run cargo build --release --locked -p victory. 1>&2
   exit /b 2
+)
+set "console=series-x"
+if /i "%~1"=="nvidia-8gb" (
+  set "console=series-s"
+  if not defined VICTORY_CACHE_DIR set "VICTORY_CACHE_DIR=%LOCALAPPDATA%\VIctory\cache-nvidia-8gb"
+  if not defined VICTORY_CARD_BUFFERS_MB set "VICTORY_CARD_BUFFERS_MB=1024"
+  set "VICTORY_RAYS=0"
+  set "VICTORY_ACTIVATE_RAYS=0"
 )
 if not defined VICTORY_AMBIENT_AIR set "VICTORY_AMBIENT_AIR=1.5"
 if not defined VICTORY_CACHE_DIR set "VICTORY_CACHE_DIR=%LOCALAPPDATA%\VIctory\cache-pareto"
@@ -56,5 +64,5 @@ if not defined VICTORY_CARD_BUFFERS_MIN_KB set "VICTORY_CARD_BUFFERS_MIN_KB=64"
 if not defined VICTORY_LOG if not defined RUST_LOG set "VICTORY_LOG=warn"
 rem Series X, not S: on an 8 GB card series-s drops the head/skin meshes (faces
 rem render as eyes and teeth only); series-x renders them. Verified 2026-11-26.
-"%runner%" run "%VICTORY_GAME_DIR%\game_scarlett_master.exe" --console series-x --execute
+"%runner%" run "%VICTORY_GAME_DIR%\game_scarlett_master.exe" --console %console% --execute
 exit /b %errorlevel%
